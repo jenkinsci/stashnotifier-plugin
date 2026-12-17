@@ -569,6 +569,20 @@ class StashNotifierTest {
     }
 
     @Test
+    void test_notificationDescriptionTakesPrecedenceUnlessBlank() {
+        AbstractBuild<?, ?> build = mock(AbstractBuild.class);
+        when(build.getDescription()).thenReturn("Jenkins summary");
+        try {
+            sn.setBuildDescription("Bitbucket summary");
+            assertThat(sn.getBuildDescription(build, StashBuildState.FAILED), is("Bitbucket summary"));
+            sn.setBuildDescription("  ");
+            assertThat(sn.getBuildDescription(build, StashBuildState.FAILED), is("Jenkins summary"));
+        } finally {
+            sn.setBuildDescription(null);
+        }
+    }
+
+    @Test
     void test_getBuildDescription() {
         //given
         AbstractBuild<?, ?> build = mock(AbstractBuild.class);
