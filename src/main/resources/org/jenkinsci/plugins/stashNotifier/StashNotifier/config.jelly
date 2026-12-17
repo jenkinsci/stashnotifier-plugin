@@ -13,6 +13,10 @@
     <f:entry title="Build Name" field="buildName">
       <f:textbox />
     </f:entry>
+    <f:entry title="Build Description" field="buildDescription"
+             description="Text shown in Bitbucket. Leave blank to use the Jenkins build description or the default status message.">
+      <f:textbox />
+    </f:entry>
     <f:entry title="Build Status" field="buildStatus">
       <f:textbox />
     </f:entry>
