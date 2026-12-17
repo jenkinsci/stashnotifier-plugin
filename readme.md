@@ -121,6 +121,7 @@ def notifyBitbucket(String state) {
             ignoreUnverifiedSSLPeer: true,
             buildStatus: state,
             buildName: 'Performance Testing',
+            buildDescription: 'Load test on staging', // Optional. Defaults to the Jenkins build description or status text.
             buildUrl: 'https://my.company.intranet/bitbucket/custom-build-url',
             includeBuildNumberInKey: false,
             prependParentProjectKey: false,
