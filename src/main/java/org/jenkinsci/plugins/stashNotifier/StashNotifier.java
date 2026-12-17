@@ -142,6 +142,9 @@ public class StashNotifier extends Notifier implements SimpleBuildStep {
      */
     private String buildName;
 
+    /** Optional notification text independent of the Jenkins run description. */
+    private String buildDescription;
+
     /**
      * specify a build url to be included in the Bitbucket notification.
      * If null, the usual url of the build will be used.
@@ -285,6 +288,15 @@ public class StashNotifier extends Notifier implements SimpleBuildStep {
     @DataBoundSetter
     public void setBuildName(String buildName) {
         this.buildName = buildName;
+    }
+
+    public String getBuildDescription() {
+        return buildDescription;
+    }
+
+    @DataBoundSetter
+    public void setBuildDescription(String buildDescription) {
+        this.buildDescription = buildDescription;
     }
 
     public String getBuildUrl() {
@@ -1150,6 +1162,10 @@ public class StashNotifier extends Notifier implements SimpleBuildStep {
     protected String getBuildDescription(
             final Run<?, ?> run,
             final StashBuildState state) {
+
+        if (buildDescription != null && !buildDescription.trim().isEmpty()) {
+            return buildDescription;
+        }
 
         String runDescription = run.getDescription();
 
