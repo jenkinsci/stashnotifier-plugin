@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@v5.5.0
+      - uses: jdx/mise-action@v5.6.2
       - name: Expose mise to the agent session
         run: |
           sudo ln -sf "$(command -v mise)" /usr/local/bin/mise
